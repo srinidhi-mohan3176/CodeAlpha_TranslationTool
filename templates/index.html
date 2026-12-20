@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaSwift | Language Translation Tool</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="logo" aria-hidden="true">文A</div>
+      <div>
+        <h1>LinguaSwift</h1>
+        <p>Translate text between 45+ languages instantly</p>
+      </div>
+    </header>
+
+    <section class="lang-bar">
+      <div class="select-wrap">
+        <label for="sourceLang">From</label>
+        <select id="sourceLang" aria-label="Source language"></select>
+      </div>
+
+      <button id="swapBtn" class="icon-btn swap" title="Swap languages" aria-label="Swap languages">⇄</button>
+
+      <div class="select-wrap">
+        <label for="targetLang">To</label>
+        <select id="targetLang" aria-label="Target language"></select>
+      </div>
+    </section>
+
+    <section class="panels">
+      <div class="panel">
+        <div class="panel-head">
+          <span>Original text</span>
+          <div class="actions">
+            <button id="listenSrcBtn" class="icon-btn" title="Listen" aria-label="Listen to original">🔊</button>
+            <button id="clearBtn" class="icon-btn" title="Clear" aria-label="Clear text">✕</button>
+          </div>
+        </div>
+        <textarea id="inputText" maxlength="{{ max_chars }}" placeholder="Type or paste text here..." aria-label="Text to translate"></textarea>
+        <div class="panel-foot"><span id="charCount">0 / {{ max_chars }}</span></div>
+      </div>
+
+      <div class="panel result">
+        <div class="panel-head">
+          <span>Translation</span>
+          <div class="actions">
+            <button id="listenBtn" class="icon-btn" title="Listen" aria-label="Listen to translation" disabled>🔊</button>
+            <button id="copyBtn" class="icon-btn" title="Copy" aria-label="Copy translation" disabled>📋</button>
+          </div>
+        </div>
+        <div id="output" class="output placeholder" aria-live="polite">Your translation will appear here</div>
+        <div class="panel-foot"><span id="status"></span></div>
+      </div>
+    </section>
+
+    <button id="translateBtn" class="translate-btn">
+      <span class="btn-label">Translate</span>
+      <span class="spinner" hidden></span>
+    </button>
+
+    <div id="error" class="error" role="alert" hidden></div>
+
+    <section class="history" id="historySection" hidden>
+      <div class="history-head">
+        <h2>Recent translations</h2>
+        <button id="clearHistoryBtn" class="link-btn">Clear history</button>
+      </div>
+      <ul id="historyList"></ul>
+    </section>
+
+    <footer class="footer">CodeAlpha AI Internship · Task 1</footer>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
