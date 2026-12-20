@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🌐 LinguaSwift: Language Translation Tool
 
 > CodeAlpha Artificial Intelligence Internship · **Task 1**
@@ -117,3 +118,6 @@ _Add your screenshots here after running the app._
 **Srinidhi M (Moham)** · [GitHub](https://github.com/srinidhi-mohan3176) · [LinkedIn](https://linkedin.com/in/srinidhi-m1)
 
 Built as part of the **CodeAlpha AI Internship**.
+=======
+# CodeAlpha_TranslationTool
+>>>>>>> 5176fbacc5dbe2424f1f15ed2c76efa49c2d2234
